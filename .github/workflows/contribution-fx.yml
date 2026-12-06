@@ -17,7 +17,7 @@ jobs:
       - name: Generar SVG
         uses: Sur1ive/contribution-fx@v1
         with:
-          github_user_name: 421442-Aris-Federico-Nicolas
+          github_user_name: Aris-Federico
           outputs: |
             dist/contribution-fx.svg?theme=ripple&palette=github
             dist/contribution-fx-dark.svg?theme=ripple&palette=github&mode=dark
