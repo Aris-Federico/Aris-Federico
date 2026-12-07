@@ -1,10 +1,11 @@
+name: Actualizar actividad del perfil
 
-name: Actualizar contribuciones animadas
-
+# Genera las imágenes de la sección "Actividad" del README y las publica en la rama output.
+# Se generan acá y no con servicios externos porque esos suelen caerse o quedarse sin cupo.
 on:
   schedule:
-    - cron: "0 0 * * *"
-  workflow_dispatch:
+    - cron: "0 6 * * *" # Todos los días a las 3 de la mañana de Argentina
+  workflow_dispatch: # Para correrlo a mano desde la pestaña Actions
 
 permissions:
   contents: write
@@ -14,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Generar SVG
+      - name: Gráfico de contribuciones animado
         uses: Sur1ive/contribution-fx@v1
         with:
           github_user_name: Aris-Federico
@@ -22,7 +23,23 @@ jobs:
             dist/contribution-fx.svg?theme=ripple&palette=github
             dist/contribution-fx-dark.svg?theme=ripple&palette=github&mode=dark
 
-      - name: Publicar archivos
+      - name: Lenguajes más usados (tema claro)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=Aris-Federico&layout=compact&hide_border=true&locale=es&langs_count=6&title_color=B37E00&text_color=4E485C
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Lenguajes más usados (tema oscuro)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=Aris-Federico&layout=compact&hide_border=true&locale=es&langs_count=6&bg_color=12132A&title_color=F2B620&text_color=C6C2E8
+          path: dist/top-langs-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar en la rama output
         uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: output
