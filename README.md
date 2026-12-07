@@ -143,10 +143,6 @@ Bilingüe, con tema claro y oscuro, formulario de contacto sin exponer el email 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Aris-Federico/Aris-Federico/output/stats-dark.svg" />
-  <img src="https://raw.githubusercontent.com/Aris-Federico/Aris-Federico/output/stats.svg" height="170" alt="Estadísticas de GitHub" />
-</picture>
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Aris-Federico/Aris-Federico/output/top-langs-dark.svg" />
   <img src="https://raw.githubusercontent.com/Aris-Federico/Aris-Federico/output/top-langs.svg" height="170" alt="Lenguajes más usados" />
 </picture>

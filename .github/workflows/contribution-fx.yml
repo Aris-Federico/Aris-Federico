@@ -23,22 +23,6 @@ jobs:
             dist/contribution-fx.svg?theme=ripple&palette=github
             dist/contribution-fx-dark.svg?theme=ripple&palette=github&mode=dark
 
-      - name: Tarjeta de estadísticas (tema claro)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: stats
-          options: username=Aris-Federico&show_icons=true&hide_border=true&include_all_commits=true&locale=es&title_color=B37E00&icon_color=B37E00&text_color=4E485C
-          path: dist/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Tarjeta de estadísticas (tema oscuro)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: stats
-          options: username=Aris-Federico&show_icons=true&hide_border=true&include_all_commits=true&locale=es&bg_color=12132A&title_color=F2B620&icon_color=F2B620&text_color=C6C2E8
-          path: dist/stats-dark.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Lenguajes más usados (tema claro)
         uses: stats-organization/github-readme-stats-action@v2
         with:
